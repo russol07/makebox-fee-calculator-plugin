@@ -1,0 +1,507 @@
+<!doctype html> <meta charset="utf-8" /><meta
+  name="viewport"
+  content="width=device-width,initial-scale=1"
+/><title>Fee calculator</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --a: #4338ca;
+    --bg: light-dark(#fff, #1c1c1b);
+    --ink: light-dark(#1a1917, #f2f1ee);
+    --mute: light-dark(#66635d, #b3b0a9);
+    --line: light-dark(#e3e0d9, #3b3a38);
+    --soft: light-dark(#f7f6f3, #282726);
+    --d: light-dark(#4338ca, #a5a0ff);
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    padding: 16px;
+    background: var(--bg);
+    color: var(--ink);
+    font:
+      15px/1.5 system-ui,
+      sans-serif;
+  }
+  main {
+    max-width: 760px;
+    margin: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px;
+  }
+  h1 {
+    font-size: 19px;
+    line-height: 1.3;
+    margin: 0 0 4px;
+  }
+  p {
+    margin: 0;
+  }
+  .m {
+    color: var(--mute);
+    font-size: 14px;
+  }
+  .r {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  button {
+    font:
+      600 15px system-ui,
+      sans-serif;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+  button.go {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+  button[aria-pressed="true"] {
+    border-color: var(--d);
+    box-shadow: inset 0 0 0 1px var(--d);
+  }
+  button:focus-visible,
+  input:focus-visible {
+    outline: 3px solid var(--d);
+    outline-offset: 2px;
+  }
+  .t {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 4px 9px;
+    font-size: 14px;
+  }
+  .t b {
+    font-weight: 500;
+    color: var(--mute);
+    font-size: 12px;
+    margin-left: 6px;
+  }
+  textarea {
+    width: 100%;
+    min-height: 90px;
+    margin-top: 12px;
+    padding: 10px;
+    font:
+      14px/1.5 system-ui,
+      sans-serif;
+    color: inherit;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+  select,
+  .i {
+    height: 44px;
+    max-width: 100%;
+    padding: 0 10px;
+    font: 15px system-ui;
+    color: var(--ink);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+  select:focus-visible,
+  textarea:focus-visible,
+  summary:focus-visible {
+    outline: 3px solid var(--d);
+    outline-offset: 2px;
+  }
+  .f {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .f label {
+    font-size: 13px;
+    color: var(--mute);
+  }
+  .f .i,
+  .f select {
+    display: block;
+    width: 100%;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+  .sum {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .sum div {
+    background: var(--soft);
+    border-radius: 10px;
+    padding: 12px;
+  }
+  .sum strong {
+    display: block;
+    font-size: 24px;
+    line-height: 1.2;
+  }
+  .st {
+    display: flex;
+    height: 16px;
+    border-radius: 5px;
+    overflow: hidden;
+    gap: 2px;
+    margin-top: 14px;
+    background: var(--bg);
+  }
+  .st i {
+    min-width: 2px;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-top: 10px;
+    font-variant-numeric: tabular-nums;
+  }
+  td {
+    padding: 8px 0;
+    border-top: 1px solid var(--line);
+  }
+  td:last-child {
+    text-align: right;
+  }
+  td small {
+    color: var(--mute);
+    margin-left: 6px;
+  }
+  details {
+    margin-top: 12px;
+  }
+  summary {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  summary::after {
+    content: "▾";
+    margin-left: 6px;
+  }
+  details[open] summary::after {
+    content: "▴";
+  }
+  .bad {
+    color: light-dark(#b42318, #ff9d92);
+  }
+  .k {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    margin-right: 8px;
+  }
+</style>
+<main>
+  <h1 id="h"></h1>
+  <div class="f" id="f1"></div>
+  <details>
+    <summary id="mo"></summary>
+    <div class="f" id="f2" style="margin-top: 0"></div>
+  </details>
+  <div class="sum" id="su" aria-live="polite"></div>
+  <div class="st" id="st" aria-hidden="true"></div>
+  <table>
+    <tbody id="b"></tbody>
+  </table>
+  <p class="m" id="pl"></p>
+  <p class="m" id="ra" style="margin-top: 8px"></p>
+  <div class="r" id="act"></div>
+  <p class="m" id="say" role="status" style="margin-top: 10px"></p>
+</main>
+<script>
+  {
+    const D = /*DATA*/ {
+      "country": "US",
+      "price": 30,
+      "shipping": 5,
+      "quantity": 1,
+      "itemCost": 8,
+      "labelCost": 4.5,
+      "discount": 0,
+      "tax": 0,
+      "offsite": 0,
+      "usdRate": null,
+      "target": null,
+      "labels": {
+        "note": "This only calculates. Nothing is sent to Etsy.",
+        "sent": "Your choice is in the message box. Send it to continue.",
+        "copied": "Copied. Paste it into the chat.",
+        "copyThis": "Copy this text into the chat.",
+        "heading": "Etsy fee calculator",
+        "country": "Bank account country",
+        "price": "Item price",
+        "shipping": "Shipping charged",
+        "quantity": "Quantity",
+        "itemCost": "Item cost",
+        "labelCost": "Shipping label cost",
+        "discount": "Discount, %",
+        "tax": "Tax collected on order",
+        "offsite": "Offsite Ads",
+        "no": "No ad",
+        "usdRate": "1 US dollar in your currency",
+        "target": "Profit you want",
+        "more": "More details",
+        "order": "Order",
+        "fees": "Etsy fees",
+        "profit": "Your profit",
+        "margin": "margin",
+        "need": "Price you need",
+        "listing": "Listing",
+        "transaction": "Transaction",
+        "processing": "Payment processing",
+        "regulatory": "Regulatory",
+        "ads": "Offsite Ads",
+        "costs": "Your costs",
+        "plus":
+          "Listing fee and the 100 US dollar limit for Offsite Ads are not included. Enter the exchange rate.",
+        "rates": "Rates from Etsy Help, read December 24, 2026. Estimate, not tax advice.",
+        "use": "Use these numbers in the chat",
+        "countries": {
+          "US": "United States",
+          "GB": "United Kingdom",
+          "CA": "Canada, order from CA or US",
+          "CAi": "Canada, other countries",
+          "AU": "Australia, order from AU",
+          "AUi": "Australia, other countries",
+          "DE": "Germany",
+          "FR": "France",
+          "ES": "Spain",
+          "IT": "Italy",
+          "NL": "Netherlands"
+        }
+      }
+    } /*END*/;
+    const $ = (s) => document.querySelector(s),
+      el = (t, c, x) => {
+        const e = document.createElement(t);
+        if (c) e.className = c;
+        if (x != null) e.textContent = x;
+        return e;
+      },
+      n = (v) => (v == null ? "–" : Number(v).toLocaleString());
+    const send = async (t, only) => {
+      const s = $("#say");
+      if (!only && typeof sendPrompt === "function") {
+        sendPrompt(t);
+        s.textContent = D.labels.sent;
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(t);
+        s.textContent = D.labels.copied;
+      } catch {
+        let a = $("textarea");
+        if (!a) {
+          a = el("textarea");
+          a.setAttribute("aria-label", D.labels.copyThis);
+          s.after(a);
+        }
+        a.value = t;
+        a.select();
+        s.textContent = D.labels.copyThis;
+      }
+    };
+    const btn = (x, f, go) => {
+      const b = el("button", go ? "go" : "", x);
+      b.type = "button";
+      b.onclick = f;
+      return b;
+    };
+    const L = D.labels,
+      C = {
+        US: ["USD", 3, 0.25, 0],
+        GB: ["GBP", 4, 0.2, 0.48],
+        CA: ["CAD", 3, 0.25, 0.5],
+        CAi: ["CAD", 4, 0.25, 0.5],
+        AU: ["AUD", 3, 0.25, 0],
+        AUi: ["AUD", 4, 0.25, 0],
+        DE: ["EUR", 4, 0.3, 0],
+        FR: ["EUR", 4, 0.3, 1.14],
+        ES: ["EUR", 4, 0.3, 0.88],
+        IT: ["EUR", 4, 0.3, 0.8],
+        NL: ["EUR", 4, 0.3, 0]
+      },
+      c2 = (v) => Math.round((v + 1e-9) * 100) / 100,
+      I = {};
+    $("#h").textContent = L.heading;
+    $("#mo").textContent = L.more;
+    $("#ra").textContent = L.rates;
+    const fld = (k, to, opts) => {
+      const l = el("label", "", L[k]),
+        i = el(opts ? "select" : "input", opts ? "" : "i");
+      if (opts) i.append(...opts.map(([v, t]) => new Option(t, v)));
+      else {
+        i.type = "text";
+        i.inputMode = "decimal";
+      }
+      i.value = D[k] ?? "";
+      i.oninput = draw;
+      l.append(i);
+      $(to).append(l);
+      I[k] = i;
+      return l;
+    };
+    fld(
+      "country",
+      "#f1",
+      Object.keys(C).map((k) => [k, L.countries[k]])
+    );
+    ["price", "shipping", "itemCost", "labelCost"].forEach((k) => fld(k, "#f1"));
+    fld("target", "#f1");
+    const ur = fld("usdRate", "#f1");
+    ["quantity", "discount", "tax"].forEach((k) => fld(k, "#f2"));
+    fld("offsite", "#f2", [
+      [0, L.no],
+      [15, "15%"],
+      [12, "12%"]
+    ]);
+    if (D.offsite || D.discount || D.tax || D.quantity > 1) $("details").open = true;
+    const v = (k) => {
+      const x = Number(String(I[k].value).trim().replace(",", "."));
+      return Number.isFinite(x) && x > 0 ? x : 0;
+    };
+    function calc(price) {
+      const [cur, pp, pf, rg] = C[I.country.value],
+        us = cur === "USD" ? 1 : v("usdRate") || null,
+        q = Math.max(1, Math.round(v("quantity"))),
+        o = c2(c2(price * (1 - Math.min(100, v("discount")) / 100)) * q + v("shipping")),
+        x = {
+          listing: us ? c2(0.2 * us * q) : 0,
+          transaction: c2(o * 0.065),
+          processing: c2(((o + v("tax")) * pp) / 100 + pf),
+          regulatory: c2((o * rg) / 100),
+          ads: Number(I.offsite.value)
+            ? Math.min(us ? c2(100 * us) : Infinity, c2((o * I.offsite.value) / 100))
+            : 0
+        },
+        fees = c2(Object.values(x).reduce((a, b) => a + b, 0)),
+        costs = c2(v("itemCost") * q + v("labelCost"));
+      return { cur, us, o, x, fees, costs, profit: c2(o - fees - costs), pp, pf, rg };
+    }
+    function need(t) {
+      let lo = 0,
+        hi = 1;
+      while (calc(hi).profit < t && hi < 1e7) hi *= 2;
+      if (hi >= 1e7) return null;
+      for (let i = 0; i < 60; i++) {
+        const m = (lo + hi) / 2;
+        calc(m).profit < t ? (lo = m) : (hi = m);
+      }
+      let p = Math.ceil(hi * 100 - 1e-6) / 100;
+      while (calc(p).profit < t) p = c2(p + 0.01);
+      return p;
+    }
+    let last;
+    function draw() {
+      const r = calc(v("price")),
+        m = (x) =>
+          new Intl.NumberFormat(navigator.language, { style: "currency", currency: r.cur }).format(x),
+        K = ["#4338CA", "#0891B2", "#65A30D", "#D97706", "#DB2777"];
+      ur.hidden = r.cur === "USD";
+      const nd = I.target.value.trim() ? need(v("target")) : null;
+      last = { r, m, nd };
+      const cd = (a, b, s, bad) => {
+        const d = el("div");
+        d.append(el("span", "m", a), el("strong", bad ? "bad" : "", b));
+        if (s) d.append(el("span", "m", s));
+        return d;
+      };
+      $("#su").replaceChildren(
+        cd(L.fees, m(r.fees), r.o ? ((r.fees / r.o) * 100).toFixed(1) + "%" : ""),
+        cd(
+          L.profit,
+          m(r.profit),
+          r.o ? ((r.profit / r.o) * 100).toFixed(1) + "% " + L.margin : "",
+          r.profit < 0
+        ),
+        ...(nd != null ? [cd(L.need, m(nd), L.target + " " + m(v("target")))] : [])
+      );
+      const how = {
+          transaction: "6.5%",
+          processing: r.pp + "% + " + m(r.pf),
+          regulatory: r.rg + "%",
+          ads: I.offsite.value + "%"
+        },
+        E = Object.entries(r.x).filter(([, a]) => a);
+      $("#st").replaceChildren(
+        ...E.map(([k, a]) => {
+          const i = el("i");
+          i.style.flex = a;
+          i.style.background = K[Object.keys(r.x).indexOf(k)];
+          return i;
+        })
+      );
+      $("#b").replaceChildren(
+        ...[["order", r.o], ...E, ["costs", r.costs], ["profit", r.profit]].map(([k, a]) => {
+          const t = el("tr"),
+            d = el("td"),
+            fee = k in r.x;
+          if (fee) {
+            const s = el("span", "k");
+            s.style.background = K[Object.keys(r.x).indexOf(k)];
+            d.append(s);
+          }
+          d.append(L[k]);
+          if (how[k]) d.append(el("small", "", how[k]));
+          t.append(d, el("td", "", (fee || k === "costs" ? "−" : "") + m(a)));
+          return t;
+        })
+      );
+      $("#pl").textContent = r.us ? "" : L.plus;
+    }
+    draw();
+    $("#act").append(
+      btn(
+        L.use,
+        () => {
+          const { r, m, nd } = last;
+          send(
+            L.use +
+              ": " +
+              L.countries[I.country.value] +
+              "; " +
+              L.price +
+              " " +
+              m(v("price")) +
+              "; " +
+              L.shipping +
+              " " +
+              m(v("shipping")) +
+              "; " +
+              L.fees +
+              " " +
+              m(r.fees) +
+              "; " +
+              L.costs +
+              " " +
+              m(r.costs) +
+              "; " +
+              L.profit +
+              " " +
+              m(r.profit) +
+              (nd != null ? "; " + L.need + " " + m(nd) : "")
+          );
+        },
+        1
+      )
+    );
+    $("#say").textContent = D.labels.note;
+  }
+</script>
