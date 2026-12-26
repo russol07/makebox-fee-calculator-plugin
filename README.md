@@ -1,6 +1,13 @@
-# Fee Calculator for Etsy
+# Product Pricing for Etsy
 
-Find out what Etsy takes from an order and what is left for you.
+Set a price that leaves you the profit you want, after every Etsy fee.
+
+## Start
+
+1. Install the plugin and connect MakeBox: in Claude open Customize, Connectors, MakeBox, Connect. In Claude Code use `/mcp`, choose `makebox`, then Authenticate.
+2. Create or open your MakeBox account and connect your Etsy shop.
+3. See what each plan includes and choose one, or stay on the free allowance.
+4. Ask Claude to price a product or one of your listings.
 
 ## What you can do
 
@@ -19,7 +26,7 @@ Find out what Etsy takes from an order and what is left for you.
 
 ## The window in the chat
 
-A live calculator. Type price, shipping and costs, choose your country and see every fee, your profit and the price you would need. It appears where the app can show an artifact or an inline visual; elsewhere you get a normal table or list. The window itself changes nothing. Its button hands your choice back to the chat.
+Type price, shipping and costs, choose your country and see every fee, your profit and the price you would need. It appears where the app can show an artifact or an inline visual; elsewhere you get a normal table or list. The window itself changes nothing. Its button hands your choice back to the chat.
 
 ## What it changes
 
@@ -29,11 +36,9 @@ The plugin connects to the MakeBox server at `https://mcp.makebox.ai/mcp`. That 
 
 ## What you need
 
-Nothing to connect. If you want Claude to take the price from one of your listings, or read your Etsy payment account, sign in to MakeBox and connect your shop.
+A MakeBox account with your Etsy shop connected, so Claude can use the prices of your listings and your Etsy payments. Prices you type in the chat work before you connect. MakeBox has a free allowance and paid plans. Your account page shows your plan and limits: https://app.makebox.ai/account
 
-Sign in once: in Claude open Customize, Connectors, MakeBox, Connect. In Claude Code use `/mcp`, choose `makebox`, then Authenticate. MakeBox has a free allowance and paid plans. Your account page shows your plan and limits: https://app.makebox.ai/account
-
-This plugin is part of the MakeBox app and uses the same account as the other MakeBox plugins. Choose this one for the fees of an order. To check a discount across many listings, use Sale & Profit Check for Etsy. MakeBox for Etsy covers the whole shop, including orders.
+This plugin is part of the MakeBox app and uses the same account as the other MakeBox plugins. Choose this one for the price of a product. To check a discount across many listings, use Sale & Profit Check for Etsy. MakeBox for Etsy covers the whole shop, including orders.
 
 ## Data
 

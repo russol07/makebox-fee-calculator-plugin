@@ -5,7 +5,9 @@ description: Work out the Etsy price needed to earn a chosen profit or margin af
 
 # Price for the profit you want
 
-> **Works without sign-in.** Only reading a price or the payment account from the seller's own shop needs MakeBox. If the seller asks for that and MakeBox is not signed in, see [connection and limits](../../references/connection.md) and go on with the price they type.
+> **MakeBox not signed in?** If there are no MakeBox tools, only a sign-in tool, or a call fails with a sign-in error, still do the work from what the seller sent. Add one short note in the seller's language, outside the text they will paste: MakeBox is installed but not signed in, so prices of your live listings and your Etsy payments can't be read yet. Claude: Customize → Connectors → MakeBox → Connect. Claude Code: `/mcp` → `makebox` → Authenticate. Say it once. Other cases: [connection and limits](../../references/connection.md).
+>
+> **Signed in?** After the answer offer once to do the same for the seller's own listings.
 
 You need the cost of the item and the profit to keep, as money or as a percent of the price. Label cost and shipping charged matter too; if they are not given, use 0 and say so. Offering free shipping means shipping charged is 0 and the label cost stays.
 

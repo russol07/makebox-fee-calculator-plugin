@@ -4,7 +4,7 @@
 
 There are no MakeBox tools, there is only a sign-in tool, or a call fails with a sign-in error. Do the work that needs no connection. In the first reply add one short note in the seller's language, outside any text they will paste:
 
-- MakeBox is installed but not signed in, so this answer uses only what the seller sent. Keyword data, reading the shop and changes on Etsy are paused.
+- MakeBox is installed but not signed in, so this answer uses only what the seller sent. Prices of live listings and Etsy payments can't be read yet.
 - Claude: Customize → Connectors → MakeBox → Connect. Claude Code: `/mcp` → `makebox` → Authenticate. Guide with pictures: https://makebox.ai/etsy-mcp#connect
 
 Say it once per conversation. After the seller says they signed in, check once with `get_account_status`.

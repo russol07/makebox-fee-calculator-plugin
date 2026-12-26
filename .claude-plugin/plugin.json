@@ -1,8 +1,8 @@
 {
   "name": "makebox-fee-calculator",
-  "displayName": "Fee Calculator for Etsy",
-  "version": "0.1.0",
-  "description": "Calculate Etsy fees and profit for any order: listing, transaction, payment processing, regulatory and Offsite Ads fees by country. Find the price you need for the profit you want. No sign-in needed.",
+  "displayName": "Product Pricing for Etsy",
+  "version": "0.2.0",
+  "description": "Price your Etsy products: see every Etsy fee for your country, what is left for you, and the price you need for the profit you want. Check free shipping and Offsite Ads, or connect your shop and use the prices of your own listings.",
   "author": {
     "name": "MakeBox AI",
     "email": "sales@makebox.ai",
@@ -16,9 +16,11 @@
   "termsOfServiceUrl": "https://makebox.ai/terms",
   "supportUrl": "https://makebox.ai/contact",
   "keywords": [
+    "etsy pricing",
+    "etsy product pricing",
+    "how to price etsy products",
     "etsy fee calculator",
     "etsy fees",
-    "etsy calculator",
     "etsy profit calculator",
     "etsy transaction fee",
     "etsy pricing calculator",
